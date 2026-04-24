@@ -1,0 +1,327 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   WMS Design Tokens — Industrial-Technical, Warm Neutrals
+   ============================================================
+   Aesthetic: blueprint/operations console crossed with modern SaaS.
+   Mono type for data, humanist sans for prose. Amber + green status colors.
+   Paper-warm neutrals, deep ink near-black.
+============================================================ */
+
+:root {
+  /* ---------- Warm neutral scale (paper → ink) ---------- */
+  --paper:        #f7f6f3;   /* page background */
+  --paper-2:      #f2f0eb;   /* inset/subtle */
+  --surface:      #ffffff;   /* cards */
+  --surface-raised:#ffffff;
+  --line:         #e6e2d9;   /* dividers */
+  --line-2:       #d6d0c2;   /* stronger dividers */
+  --line-3:       #b8b0a0;   /* inputs, active borders */
+  --ink-3:        #8a8273;   /* subtle text */
+  --ink-2:        #5a5345;   /* secondary text */
+  --ink-1:        #2a261f;   /* primary text */
+  --ink-0:        #1a1a1a;   /* max contrast */
+
+  /* ---------- Accents (industrial status) ---------- */
+  --amber:        #c4714a;   /* primary accent, warnings */
+  --amber-bg:     #f6e8dd;
+  --amber-ink:    #7a3f22;
+
+  --green:        #3f7a4a;   /* success, available, on-time */
+  --green-bg:     #e2ebdd;
+  --green-ink:    #254b2d;
+
+  --red:          #b0382b;   /* errors, damaged, alerts */
+  --red-bg:       #f3dcd7;
+  --red-ink:      #6e1f16;
+
+  --blue:         #2d5a87;   /* information, reserved */
+  --blue-bg:      #dbe5f0;
+  --blue-ink:     #1a3a5c;
+
+  --violet:       #6b4d8a;   /* quarantine/hold */
+  --violet-bg:    #e6dff0;
+  --violet-ink:   #3d2a55;
+
+  --gray:         #6a6455;
+  --gray-bg:      #ebe7de;
+
+  /* ---------- Task-type colors (muted, distinguishable) ---------- */
+  --t-putaway:    #3f7a4a;
+  --t-pick:       #2d5a87;
+  --t-pack:       #6b4d8a;
+  --t-ship:       #c4714a;
+  --t-count:      #8a7a3a;
+  --t-adjust:     #b0382b;
+  --t-move:       #5a5345;
+  --t-inspect:    #2d7a7a;
+
+  /* ---------- Type ---------- */
+  --font-sans: "Söhne", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: "Söhne", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* ---------- Sizing ---------- */
+  --r-0: 0px;
+  --r-1: 2px;
+  --r-2: 4px;
+  --r-3: 6px;
+  --r-4: 8px;
+  --r-5: 12px;
+
+  /* ---------- Shadow (minimal) ---------- */
+  --shadow-1: 0 1px 0 rgba(42, 38, 31, 0.04), 0 1px 2px rgba(42, 38, 31, 0.06);
+  --shadow-2: 0 2px 4px rgba(42, 38, 31, 0.06), 0 4px 12px rgba(42, 38, 31, 0.08);
+  --shadow-pop: 0 12px 32px rgba(42, 38, 31, 0.18);
+}
+
+/* ============================================================
+   Base resets & shared primitives
+============================================================ */
+* { box-sizing: border-box; }
+
+.wms {
+  font-family: var(--font-sans);
+  color: var(--ink-1);
+  background: var(--paper);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+}
+.wms .mono { font-family: var(--font-mono); font-feature-settings: "zero"; letter-spacing: 0; }
+
+/* Common text utilities */
+.wms .t-micro   { font-size: 10px;  line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+.wms .t-xs      { font-size: 11px;  line-height: 16px; }
+.wms .t-sm      { font-size: 12px;  line-height: 18px; }
+.wms .t-md      { font-size: 13px;  line-height: 20px; }
+.wms .t-base    { font-size: 14px;  line-height: 22px; }
+.wms .t-lg      { font-size: 16px;  line-height: 24px; }
+.wms .t-xl      { font-size: 20px;  line-height: 28px; }
+.wms .t-2xl     { font-size: 28px;  line-height: 34px; letter-spacing: -0.02em; }
+.wms .t-3xl     { font-size: 40px;  line-height: 44px; letter-spacing: -0.025em; }
+
+.wms .muted   { color: var(--ink-3); }
+.wms .secondary{ color: var(--ink-2); }
+.wms .strong  { color: var(--ink-0); font-weight: 500; }
+
+/* Dotted/blueprint-style grid background, used sparingly */
+.wms .bp-bg {
+  background-image:
+    linear-gradient(to right, rgba(138,130,115,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138,130,115,0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Hairline rule — horizontal and vertical */
+.wms .hr  { border-top: 1px solid var(--line); }
+.wms .hr2 { border-top: 1px solid var(--line-2); }
+.wms .vr  { border-left: 1px solid var(--line); }
+
+/* ============================================================
+   Reusable primitives
+============================================================ */
+
+/* Chip — small status/category tag */
+.wms .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--r-2);
+  font-size: 11px;
+  line-height: 1;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.wms .chip .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor;
+}
+.wms .chip-amber  { color: var(--amber-ink);  background: var(--amber-bg);  border-color: #e8c9b2; }
+.wms .chip-green  { color: var(--green-ink);  background: var(--green-bg);  border-color: #bfd3b3; }
+.wms .chip-red    { color: var(--red-ink);    background: var(--red-bg);    border-color: #e3bcb4; }
+.wms .chip-blue   { color: var(--blue-ink);   background: var(--blue-bg);   border-color: #b9cbe2; }
+.wms .chip-violet { color: var(--violet-ink); background: var(--violet-bg); border-color: #ccbedf; }
+.wms .chip-gray   { color: var(--ink-2);      background: var(--gray-bg);   border-color: var(--line-2); }
+
+/* Button */
+.wms .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--r-2);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  letter-spacing: 0.01em;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink-1);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms, border-color 120ms;
+}
+.wms .btn:hover { background: var(--paper-2); border-color: var(--line-3); }
+.wms .btn-primary {
+  background: var(--ink-0); color: #fff;
+  border-color: var(--ink-0);
+}
+.wms .btn-primary:hover { background: #000; }
+.wms .btn-amber {
+  background: var(--amber); color: #fff; border-color: var(--amber);
+}
+.wms .btn-ghost { background: transparent; border-color: transparent; }
+.wms .btn-ghost:hover { background: var(--paper-2); }
+.wms .btn-sm { height: 26px; padding: 0 10px; font-size: 11px; }
+.wms .btn-lg { height: 38px; padding: 0 16px; font-size: 13px; }
+
+/* Input */
+.wms .input {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-2);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-1);
+  background: var(--surface);
+  outline: none;
+}
+.wms .input:focus { border-color: var(--ink-1); }
+.wms .input-mono { font-family: var(--font-mono); letter-spacing: 0; }
+
+/* Card */
+.wms .card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-3);
+}
+.wms .card-flat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+/* KBD */
+.wms .kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+/* Task-type pill (dense) */
+.wms .tt {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-1);
+}
+.wms .tt::before {
+  content: ""; width: 8px; height: 8px; border-radius: 2px;
+}
+.wms .tt-putaway::before { background: var(--t-putaway); }
+.wms .tt-pick::before    { background: var(--t-pick); }
+.wms .tt-pack::before    { background: var(--t-pack); }
+.wms .tt-ship::before    { background: var(--t-ship); }
+.wms .tt-count::before   { background: var(--t-count); }
+.wms .tt-adjust::before  { background: var(--t-adjust); }
+.wms .tt-move::before    { background: var(--t-move); }
+.wms .tt-inspect::before { background: var(--t-inspect); }
+
+/* Progress bar */
+.wms .pbar {
+  position: relative;
+  height: 6px;
+  background: var(--paper-2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.wms .pbar > span {
+  position: absolute; top: 0; left: 0; bottom: 0;
+  background: var(--ink-1);
+  border-radius: 3px;
+}
+
+/* Spark bars */
+.wms .spark { display: flex; align-items: flex-end; gap: 2px; height: 28px; }
+.wms .spark i { display: block; width: 4px; background: var(--ink-3); border-radius: 1px; }
+
+/* Crosshair pattern for placeholder imagery */
+.wms .placeholder-img {
+  background:
+    repeating-linear-gradient(45deg, var(--paper-2) 0 6px, transparent 6px 12px),
+    var(--paper);
+  border: 1px dashed var(--line-3);
+  display: grid; place-items: center;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Table primitives */
+.wms .tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.wms .tbl th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-2);
+  background: var(--paper);
+  white-space: nowrap;
+}
+.wms .tbl td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  color: var(--ink-1);
+}
+.wms .tbl tr:hover td { background: var(--paper-2); }
+
+/* Checkbox */
+.wms .cbx {
+  appearance: none;
+  width: 14px; height: 14px;
+  border: 1px solid var(--line-3);
+  border-radius: 2px;
+  background: var(--surface);
+  cursor: pointer;
+  display: inline-grid; place-items: center;
+  vertical-align: -2px;
+}
+.wms .cbx:checked { background: var(--ink-0); border-color: var(--ink-0); }
+.wms .cbx:checked::after {
+  content: "";
+  width: 8px; height: 4px;
+  border-left: 1.5px solid #fff; border-bottom: 1.5px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* Selected-row accent */
+.wms .tbl tr.selected td { background: #fffaf1; }
+.wms .tbl tr.selected td:first-child { box-shadow: inset 2px 0 0 var(--amber); }
