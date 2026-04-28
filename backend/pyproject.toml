@@ -7,7 +7,7 @@ dependencies = [
   "uvicorn[standard]>=0.30",
   "sqlalchemy>=2.0",
   "alembic>=1.13",
-  "pydantic>=2.7",
+  "pydantic[email]>=2.7",
   "pydantic-settings>=2.3",
   "asyncpg>=0.29",
   "redis>=5.0",
@@ -17,6 +17,12 @@ dependencies = [
   "httpx>=0.27",
   "pytest>=8.0",
   "pytest-asyncio>=0.23",
+  "locust>=2.24",
+  # OpenTelemetry — optional, gracefully skipped if absent
+  "opentelemetry-sdk>=1.24",
+  "opentelemetry-exporter-otlp-proto-grpc>=1.24",
+  "opentelemetry-instrumentation-fastapi>=0.45b0",
+  "opentelemetry-instrumentation-sqlalchemy>=0.45b0",
 ]
 
 [build-system]

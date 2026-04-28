@@ -1,0 +1,11 @@
+{
+  "name": "Warden WMS",
+  "short_name": "Warden",
+  "description": "Warehouse Management System — worker mobile interface",
+  "start_url": "/queue",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0d0d",
+  "theme_color": "#F5A623",
+  "icons": []
+}

@@ -10,5 +10,11 @@ class Settings(BaseSettings):
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 480  # 8-hour shift
 
+    cors_origins: list[str] = ["http://localhost:3000", "http://localhost:3100"]
+
+    # ERP integration
+    erp_webhook_url: str = "http://localhost:9000/wms"
+    erp_hmac_secret: str = "dev-erp-secret-change-in-prod"
+
 
 settings = Settings()
